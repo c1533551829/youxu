@@ -7,17 +7,19 @@ const { FuseVersion, FuseV1Options } = require('@electron/fuses');
 const { version } = require('./package.json');
 
 const icon = path.join(__dirname, 'assets', 'youxu.ico');
-const executableName = 'Rongdianman';
+const executableName = 'YouXu';
 const installerName = `${executableName}-v${version}-windows-x64-setup.exe`;
 const runtimeFiles = new Set([
   '',
   '/assets',
   '/assets/youxu.ico',
   '/main.cjs',
+  '/menu.cjs',
   '/navigation.cjs',
   '/node_modules',
   '/offline.html',
   '/package.json',
+  '/preload.cjs',
 ]);
 const runtimeDependency = /^\/node_modules\/electron-squirrel-startup(?:\/(?!test(?:\/|$)|appveyor\.yml$)[^./][^/]*)*$/;
 

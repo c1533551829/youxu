@@ -1,5 +1,23 @@
 # 更新日志
 
+## v0.2.0 · 2026-12-03
+
+### 新增与变更
+
+- 菜单栏新增与「应用」「编辑」并列的「设置」菜单，支持打开设置视图（`Ctrl+,`）或在系统默认浏览器打开 GitHub Releases 最新版页面。
+- 新增沙箱安全预加载脚本 `preload.cjs`，通过受限 IPC 向页面注入客户端真实运行版本号并响应原生菜单打开设置事件（保持 `contextIsolation`、`sandbox` 及零 Node 全局变量）。
+- 客户端可执行文件、安装包及 Windows 安装标识统一由 `Rongdianman` 更名为 `YouXu`（安装包：`YouXu-v0.2.0-windows-x64-setup.exe`）。
+
+### 已知问题
+
+- 客户端须联网访问官网，当前采用手动从 GitHub Releases 下载更新包升级。
+- 安装包未签名，Windows 可能显示 SmartScreen 提示。
+
+### 验收
+
+- `desktop` 单元测试 5/5 通过（验证顶栏菜单并列「应用」「编辑」「设置」、GitHub Releases 外链边界与同源策略）。
+- 已核对包内应用版本为 `0.2.0`、架构为 x64、`app.asar` 已包含 `main.cjs` / `menu.cjs` / `preload.cjs` / `navigation.cjs`，且 `YouXu-v0.2.0-windows-x64-setup.exe` SHA-256 与 `SHA256SUMS.txt` 一致。
+
 ## v0.1.0 · 2026-12-03
 
 ### 新增

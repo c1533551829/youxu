@@ -17,11 +17,11 @@
 
 ## 安装和卸载
 
-1. 在「下载最新版」页面下载该版本的 `Rongdianman-v<版本号>-windows-x64-setup.exe` 和 `SHA256SUMS.txt`。首版安装包名为 `Rongdianman-v0.1.0-windows-x64-setup.exe`。
+1. 在「下载最新版」页面下载该版本的 `YouXu-v<版本号>-windows-x64-setup.exe` 和 `SHA256SUMS.txt`。安装包以实际发布版本号命名。
 2. 在下载目录中运行以下命令，核对输出的 SHA-256 是否与 `SHA256SUMS.txt` 中同名文件的记录一致。
 
    ```powershell
-   Get-FileHash -Algorithm SHA256 -LiteralPath '.\Rongdianman-v0.1.0-windows-x64-setup.exe'
+   Get-FileHash -Algorithm SHA256 -LiteralPath '.\YouXu-v<版本号>-windows-x64-setup.exe'
    ```
 
 3. 双击安装包。安装完成后，在开始菜单搜索「有序在线」并打开。

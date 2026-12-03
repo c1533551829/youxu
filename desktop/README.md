@@ -13,7 +13,7 @@ npm.cmd test
 npm.cmd run make
 ```
 
-安装包生成在 `desktop/out/make/squirrel.windows/x64/`，文件名为 `Rongdianman-v<版本号>-windows-x64-setup.exe`，版本取自 `desktop/package.json`。同目录的 `SHA256SUMS.txt` 记录该文件的 SHA-256。双击安装，安装后从开始菜单打开「有序在线」。使用 `F5` 或 `Ctrl+R` 刷新。连接失败时可在中文提示页点击「重试」。本版未签名，Windows 可能显示 SmartScreen 提示。
+安装包生成在 `desktop/out/make/squirrel.windows/x64/`，文件名为 `YouXu-v<版本号>-windows-x64-setup.exe`，版本取自 `desktop/package.json`。同目录的 `SHA256SUMS.txt` 记录该文件的 SHA-256。双击安装，安装后从开始菜单打开「有序在线」。使用 `F5` 或 `Ctrl+R` 刷新。连接失败时可在中文提示页点击「重试」。本版未签名，Windows 可能显示 SmartScreen 提示。
 
 ## 站点与会话
 
@@ -21,7 +21,7 @@ npm.cmd run make
 
 ## 需要账号的验收
 
-1. 在客户端登录生产账号，确认总览、项目计划和成果提交均可打开。
+1. 在客户端登录生产账号，确认首页、项目计划和成果提交均可打开，菜单栏「设置」可进入设置页。
 2. 完全退出后重新打开客户端，核对站点会话是否仍有效。
 3. 用测试项目分别上传和下载一个可识别的附件，核对内容。若验证项目 ZIP 导出，用客户端保存并打开导出包。
 

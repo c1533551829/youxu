@@ -1,7 +1,8 @@
 const path = require('node:path');
-const { app, BrowserWindow, Menu, session, shell } = require('electron');
+const { app, BrowserWindow, ipcMain, Menu, session, shell } = require('electron');
 const squirrelEvent = require('electron-squirrel-startup');
 const { SITE_URL, isSiteUrl, externalWebUrl } = require('./navigation.cjs');
+const { RELEASES_LATEST_URL, buildMenuTemplate } = require('./menu.cjs');
 
 const PARTITION = 'persist:youxu';
 const NAVIGATION_TIMEOUT = 15000;
@@ -14,6 +15,17 @@ function refresh(window) {
   else void window.loadURL(SITE_URL).catch(() => {});
 }
 
+function openSettings(window) {
+  const targetWindow = window && !window.isDestroyed() ? window : BrowserWindow.getAllWindows()[0];
+  if (!targetWindow || targetWindow.isDestroyed()) return;
+  const contents = targetWindow.webContents;
+  if (isSiteUrl(contents.getURL())) {
+    contents.send('youxu:open-settings');
+  } else {
+    void targetWindow.loadURL(`${SITE_URL}#settings`).catch(() => {});
+  }
+}
+
 function createWindow() {
   const window = new BrowserWindow({
     title: '有序',
@@ -22,6 +34,7 @@ function createWindow() {
     height: 850,
     webPreferences: {
       partition: PARTITION,
+      preload: path.join(__dirname, 'preload.cjs'),
       nodeIntegration: false,
       contextIsolation: true,
       sandbox: true,
@@ -94,7 +107,7 @@ function createWindow() {
 if (squirrelEvent || !app.requestSingleInstanceLock()) {
   app.quit();
 } else {
-  app.setAppUserModelId('com.squirrel.Rongdianman.Rongdianman');
+  app.setAppUserModelId('com.squirrel.YouXu.YouXu');
   app.on('second-instance', () => {
     const [window] = BrowserWindow.getAllWindows();
     if (window) {
@@ -103,22 +116,21 @@ if (squirrelEvent || !app.requestSingleInstanceLock()) {
     }
   });
   app.whenReady().then(() => {
+    ipcMain.on('youxu:runtime-info', (event) => {
+      const senderUrl = event.senderFrame?.url ?? '';
+      event.returnValue = isSiteUrl(senderUrl)
+        ? { version: app.getVersion(), platform: process.platform }
+        : { version: '', platform: process.platform };
+    });
     const siteSession = session.fromPartition(PARTITION);
     siteSession.setPermissionCheckHandler(() => false);
     siteSession.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
     siteSession.setDevicePermissionHandler(() => false);
-    Menu.setApplicationMenu(Menu.buildFromTemplate([
-      { label: '应用', submenu: [
-        { label: '刷新', accelerator: 'Ctrl+R', click: (_item, window) => refresh(window) },
-        { role: 'quit', label: '退出' },
-      ] },
-      { label: '编辑', submenu: [
-        { role: 'undo', label: '撤销' }, { role: 'redo', label: '重做' },
-        { type: 'separator' },
-        { role: 'cut', label: '剪切' }, { role: 'copy', label: '复制' },
-        { role: 'paste', label: '粘贴' }, { role: 'selectAll', label: '全选' },
-      ] },
-    ]));
+    Menu.setApplicationMenu(Menu.buildFromTemplate(buildMenuTemplate({
+      refresh,
+      openSettings,
+      openReleases: () => void shell.openExternal(RELEASES_LATEST_URL).catch(() => {}),
+    })));
     createWindow();
   });
   app.on('window-all-closed', () => app.quit());
